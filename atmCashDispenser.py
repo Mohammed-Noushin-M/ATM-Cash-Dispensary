@@ -25,40 +25,44 @@ def display_menu():
 def balance_check(balence): #check balence function to display the current balence
     print(f"Your account balance is => {balence}")
 
-def withdraw(balence, withdraw_amount): #withdraw function to withdraw the amount from balence
+def withdraw(balence, withdraw_amount):
+    original=withdraw_amount #withdraw function to withdraw the amount from balence
     cash = [500,200,100] # available denominations
     notes = {}
     for note in cash:
         if withdraw_amount >= note:
             notes[note] = withdraw_amount // note
             withdraw_amount = withdraw_amount % note
+            
     if withdraw_amount > 0:
         print("Exact payment is not possible with the available denominations.")
     else:
+        balence-=original
         print("Dispensed notes:")
         for note, count in notes.items():
             print(f"{count} notes of Rs. {note}")
         print(f"Total notes = {sum(notes.values())}")
+    return balence
 
 while True:
     choice = display_menu()
     if choice == 1:
         balance_check(balence)
 
-    if choice == 2:
+    elif choice == 2:
         amount = int(input("Enter amount to deposit: "))
         balence = deposit(balence, amount)
         print("Amount added successfully")
 
-    if choice == 3:
+    elif choice == 3:
         withdraw_amount = int(input("Enter amount to withdraw: "))
         if withdraw_amount > balence:
             print("Insufficient balance. Please add funds to your account.")
         else:
-            withdraw(balence, withdraw_amount)
+            balence=withdraw(balence, withdraw_amount)
         # print("Thank you for using our ATM service")
         # break
 
-    if choice == 4 :
+    elif choice == 4 :
         print("Thank you for using our ATM service")
         break
